@@ -51,5 +51,8 @@ route POST /notes/:id(int)/delete {
 
 route POST /theme { form: { theme: str, back: str } } {
     set_theme(theme)
-    redirect(safe_back(back))
+    // Back to a path on this site, never an address the form was given for another
+    // site (`//evil.example`, `https://evil.example`, `/\evil.example`): local_path
+    // reads it as a browser does, and gives null for those.
+    redirect(local_path(back) ?? "/")
 }

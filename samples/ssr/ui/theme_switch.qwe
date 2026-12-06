@@ -31,13 +31,6 @@ fn set_theme(theme: str) {
     set_cookie("theme", t, { max_age: "365d", secure: false })
 }
 
-// Where to send the visitor after the switch: a path on this site. Never an
-// address the form was given for another site: `//evil.example` and
-// `https://evil.example` are, and so is `/\evil.example`, which browsers read
-// as `//evil.example`.
-fn safe_back(back: str) -> str =
-    starts_with(back, "/") && !starts_with(back, "//") && !contains(back, "\\") ? back : "/"
-
 view ThemeSwitch(back: str) =
     <form.theme-switch method="post" action="/theme" aria-label="Theme">
         <input type="hidden" name="back" value={back}/>
