@@ -37,14 +37,14 @@ route POST /notes { form: { title: str, body: str } } {
         : redirect(`/notes/${r}`)
 }
 
-route GET /notes/:id(int) {
+route GET /notes/id:int {
     let note = get_note(id)
     note == null
         ? respond(404, <Page title="Not found" back="/" description="There is no such note."><Missing/></Page>)
         : <Page title={note.title} back={`/notes/${id}`} description={summary(note)}><NotePage {note}/></Page>
 }
 
-route POST /notes/:id(int)/delete {
+route POST /notes/id:int/delete {
     delete_note(id)?
     redirect("/")
 }

@@ -17,4 +17,4 @@ route GET / =
         <Counter start={0}/>
     </Page>
 
-route GET /hello/:name = greeting(name)
+route GET /hello/name:str = greeting(name)
