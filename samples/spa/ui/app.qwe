@@ -45,7 +45,8 @@ component TasksTab() {
     state problem = null
     <section>
         <h2>Tasks</h2>
-        <form.add @submit={() => {
+        // The action is for a browser that runs no JavaScript: it posts the form to add_task.
+        <form.add action={add_task} @submit={() => {
             let r = add_task(draft)
             if is_err(r) {
                 problem = r.error
@@ -54,7 +55,7 @@ component TasksTab() {
                 problem = null
             }
         }}>
-            <input value={draft} placeholder="Something to do" aria-label="New task"/>
+            <input name="text" value={draft} placeholder="Something to do" aria-label="New task"/>
             <button>Add</button>
         </form>
         {problem && <p.problem>{problem}</p>}
